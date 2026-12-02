@@ -21,6 +21,8 @@ const dom = {
   totalPages: document.getElementById("totalPages"),
   totalSize: document.getElementById("totalSize"),
   status: document.getElementById("status"),
+  statusSpinner: document.getElementById("statusSpinner"),
+  statusText: document.getElementById("statusText"),
 };
 
 function init() {
@@ -64,7 +66,7 @@ async function handleFiles(fileList) {
 
   if (pdfFiles.length === 0) return;
 
-  setStatus("Analizando documentos...");
+  setStatus("Analizando documentos...", false, true);
 
   for (const file of pdfFiles) {
     try {
@@ -78,13 +80,15 @@ async function handleFiles(fileList) {
       });
     } catch (err) {
       console.warn(`Archivo omitido (${file.name}):`, err);
-      setStatus(`No se pudo leer "${file.name}" (puede estar dañado o tener contraseña).`, true);
+      setStatus(`No se pudo leer "${file.name}" (puede estar dañado o tener contraseña).`, true, true);
     }
   }
 
   dom.fileInput.value = "";
   sortNatural();
-  if (!dom.status.classList.contains("error")) {
+  if (dom.status.classList.contains("error")) {
+    setStatus(dom.statusText.textContent, true);
+  } else {
     setStatus("");
   }
 }
@@ -187,7 +191,7 @@ async function mergePDFs() {
   if (state.items.length < 2) return;
 
   dom.btnMerge.disabled = true;
-  setStatus("Uniendo páginas localmente...");
+  setStatus("Uniendo páginas localmente...", false, true);
 
   try {
     const mergedPdf = await PDFDocument.create();
@@ -240,9 +244,10 @@ function downloadBlob(bytes, filename) {
   URL.revokeObjectURL(url);
 }
 
-function setStatus(message, isError = false) {
-  dom.status.textContent = message;
+function setStatus(message, isError = false, isLoading = false) {
+  dom.statusText.textContent = message;
   dom.status.classList.toggle("error", isError);
+  dom.statusSpinner.hidden = !isLoading;
 }
 
 init();

@@ -357,10 +357,40 @@ body {
   font-weight: 500;
   min-height: 1.3em;
   color: var(--success-olive);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
 .status-msg.error {
   color: var(--danger-rust);
+}
+
+.status-spinner {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex: 0 0 auto;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: status-spin 0.7s linear infinite;
+}
+
+.status-spinner[hidden] {
+  display: none;
+}
+
+@keyframes status-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-spinner {
+    animation-duration: 1.5s;
+  }
 }
 
 /* --- Footer / Marca personal --- */
