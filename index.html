@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Herramienta gratuita y privada para unir archivos PDF directamente en tu navegador, desarrollada por Jhonathan Curimilma." />
+  <meta name="author" content="Jhonathan Curimilma" />
+  <title>PDF Merge Studio — JCurimilma</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="layout-wrapper">
+    <header class="app-header">
+      <div class="brand-badge">100 % OPEN SOURCE</div>
+      <h1>Unificador de PDFs</h1>
+      <p class="subtitle">
+        Combina tus documentos en orden natural sin subir archivos a servidores externos. Privacidad total desde tu navegador.
+      </p>
+    </header>
+
+    <main class="card">
+      <!-- Zona de carga -->
+      <section
+        class="dropzone"
+        id="dropzone"
+        role="button"
+        tabindex="0"
+        aria-label="Seleccionar o arrastrar archivos PDF"
+      >
+        <div class="dropzone-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <line x1="9" y1="15" x2="15" y2="15"></line>
+          </svg>
+        </div>
+        <strong class="dropzone-title">Arrastra tus archivos PDF aquí o haz clic para explorar</strong>
+        <span class="dropzone-hint">Ordenamiento inteligente automático (parte1, parte2, ..., parte10)</span>
+        <input type="file" id="fileInput" accept="application/pdf" multiple hidden />
+      </section>
+
+      <!-- Barra de herramientas y métricas -->
+      <section class="toolbar" aria-label="Controles de ordenamiento">
+        <div class="toolbar-group">
+          <button type="button" id="btnSortNatural" class="btn btn-outline">Orden natural (1, 2, 10)</button>
+          <button type="button" id="btnReverse" class="btn btn-outline">Invertir</button>
+        </div>
+        <button type="button" id="btnClear" class="btn btn-ghost" disabled>Limpiar todo</button>
+      </section>
+
+      <!-- Lista de archivos -->
+      <ul id="fileList" class="file-list" aria-live="polite">
+        <li class="empty-state">Aún no has agregado documentos PDF.</li>
+      </ul>
+
+      <!-- Resumen técnico y nombre de salida -->
+      <section class="output-panel">
+        <div class="summary-bar" id="summaryBar">
+          <span>Archivos: <strong id="totalFiles">0</strong></span>
+          <span>Páginas totales: <strong id="totalPages">0</strong></span>
+          <span>Peso estimado: <strong id="totalSize">0 KB</strong></span>
+        </div>
+
+        <div class="filename-control">
+          <label for="outputFilename">Nombre del archivo final</label>
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="outputFilename"
+              value="documento_unido"
+              placeholder="nombre_del_archivo"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <span class="extension-tag">.pdf</span>
+          </div>
+        </div>
+
+        <button type="button" id="btnMerge" class="btn btn-primary" disabled>
+          Unir y Descargar PDF
+        </button>
+        <p class="status-msg" id="status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <!-- Pie de página con marca personal y redes -->
+    <footer class="app-footer">
+      <div class="creator-info">
+        <span class="creator-label">Desarrollado de forma gratuita por</span>
+        <strong class="creator-name">Jhonathan Curimilma</strong>
+      </div>
+
+      <nav class="social-links" aria-label="Redes sociales de Jhonathan Curimilma">
+        <a href="https://www.linkedin.com/in/jhonathan-curimilma-cartuche-959518217/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <a href="https://github.com/jcurimilma" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <a href="" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>Instagram</span>
+        </a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
+</html>

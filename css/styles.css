@@ -1,0 +1,436 @@
+:root {
+  --bg-stone: #f4f1ea;
+  --surface-linen: #faf8f5;
+  --surface-warm: #ede8de;
+  --border-clay: #d8d0c3;
+  --border-strong: #b8ae9e;
+  --text-charcoal: #1e1d1a;
+  --text-muted: #666055;
+  --accent-terracotta: #b4532a;
+  --accent-terracotta-hover: #96411e;
+  --danger-rust: #b91c1c;
+  --success-olive: #2f5d3a;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2.5rem 1rem;
+  background-color: var(--bg-stone);
+  color: var(--text-charcoal);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.layout-wrapper {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* --- Cabecera --- */
+.app-header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.brand-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-terracotta);
+  background-color: var(--surface-warm);
+  border: 1px solid var(--border-clay);
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+  margin-bottom: 0.65rem;
+  font-weight: 600;
+}
+
+.app-header h1 {
+  margin: 0 0 0.4rem;
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 0 auto;
+  max-width: 540px;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+/* --- Tarjeta principal --- */
+.card {
+  background-color: var(--surface-linen);
+  border: 1px solid var(--border-clay);
+  border-radius: 10px;
+  padding: 1.75rem;
+  box-shadow: 0 4px 20px rgba(30, 29, 26, 0.04);
+}
+
+/* --- Dropzone --- */
+.dropzone {
+  border: 1.5px dashed var(--border-strong);
+  background-color: var(--bg-stone);
+  border-radius: 8px;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dropzone:hover,
+.dropzone:focus-visible,
+.dropzone.dragover {
+  border-color: var(--accent-terracotta);
+  background-color: var(--surface-warm);
+  outline: none;
+}
+
+.dropzone-icon {
+  color: var(--accent-terracotta);
+  margin-bottom: 0.2rem;
+}
+
+.dropzone-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.dropzone-hint {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+/* --- Barra de herramientas --- */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0.85rem;
+}
+
+.toolbar-group {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 0.48rem 0.85rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  background-color: var(--surface-linen);
+  border-color: var(--border-clay);
+  color: var(--text-charcoal);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--surface-warm);
+  border-color: var(--border-strong);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--danger-rust);
+  background-color: rgba(185, 28, 28, 0.06);
+}
+
+/* --- Lista de archivos --- */
+.file-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border-clay);
+  border-radius: 8px;
+  background-color: var(--surface-linen);
+  max-height: 310px;
+  overflow-y: auto;
+}
+
+.empty-state {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--border-clay);
+  gap: 0.75rem;
+}
+
+.file-item:last-child {
+  border-bottom: none;
+}
+
+.file-item:hover {
+  background-color: var(--bg-stone);
+}
+
+.file-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.file-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-index {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-terracotta);
+  margin-right: 0.35rem;
+}
+
+.file-details {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.item-actions {
+  display: flex;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  background-color: var(--bg-stone);
+  border: 1px solid var(--border-clay);
+  color: var(--text-charcoal);
+  border-radius: 5px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background-color 0.15s;
+}
+
+.icon-btn:hover {
+  background-color: var(--surface-warm);
+  border-color: var(--border-strong);
+}
+
+.icon-btn.btn-del:hover {
+  background-color: var(--danger-rust);
+  border-color: var(--danger-rust);
+  color: #ffffff;
+}
+
+/* --- Panel de salida --- */
+.output-panel {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-clay);
+}
+
+.summary-bar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  background-color: var(--bg-stone);
+  padding: 0.6rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-clay);
+  margin-bottom: 1rem;
+}
+
+.summary-bar strong {
+  color: var(--text-charcoal);
+}
+
+.filename-control {
+  margin-bottom: 1rem;
+}
+
+.filename-control label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--border-clay);
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.input-wrapper:focus-within {
+  border-color: var(--accent-terracotta);
+}
+
+.input-wrapper input {
+  flex: 1;
+  border: none;
+  padding: 0.6rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--text-charcoal);
+  outline: none;
+}
+
+.extension-tag {
+  display: flex;
+  align-items: center;
+  padding: 0 0.8rem;
+  background-color: var(--surface-warm);
+  border-left: 1px solid var(--border-clay);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  background-color: var(--accent-terracotta);
+  color: #ffffff;
+  border: none;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-terracotta-hover);
+}
+
+.status-msg {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 500;
+  min-height: 1.3em;
+  color: var(--success-olive);
+}
+
+.status-msg.error {
+  color: var(--danger-rust);
+}
+
+/* --- Footer / Marca personal --- */
+.app-footer {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-clay);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  text-align: center;
+}
+
+.creator-info {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.creator-name {
+  color: var(--text-charcoal);
+  font-weight: 600;
+  margin-left: 0.25rem;
+}
+
+.social-links {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  color: var(--text-charcoal);
+  background-color: var(--surface-linen);
+  border: 1px solid var(--border-clay);
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: border-color 0.15s, color 0.15s, transform 0.15s;
+}
+
+.social-links a:hover {
+  border-color: var(--accent-terracotta);
+  color: var(--accent-terracotta);
+  transform: translateY(-1px);
+}
+
+/* Ajustes táctiles para pantallas móviles */
+@media (max-width: 600px) {
+  body {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .card {
+    padding: 1.25rem 1rem;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 0.95rem;
+  }
+
+  .item-actions {
+    gap: 0.45rem;
+  }
+}
