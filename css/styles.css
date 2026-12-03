@@ -367,6 +367,15 @@ body {
   color: var(--danger-rust);
 }
 
+.status-msg[hidden] {
+  display: none;
+}
+
+.file-loading-status {
+  margin: 0.5rem 0 0;
+  color: var(--accent-terracotta);
+}
+
 .status-spinner {
   width: 0.9rem;
   height: 0.9rem;

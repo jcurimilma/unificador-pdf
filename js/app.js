@@ -11,6 +11,9 @@ const state = {
 const dom = {
   dropzone: document.getElementById("dropzone"),
   fileInput: document.getElementById("fileInput"),
+  fileStatus: document.getElementById("fileStatus"),
+  fileStatusSpinner: document.getElementById("fileStatusSpinner"),
+  fileStatusText: document.getElementById("fileStatusText"),
   fileList: document.getElementById("fileList"),
   btnSortNatural: document.getElementById("btnSortNatural"),
   btnReverse: document.getElementById("btnReverse"),
@@ -26,15 +29,19 @@ const dom = {
 };
 
 function init() {
-  dom.dropzone.addEventListener("click", () => dom.fileInput.click());
+  dom.dropzone.addEventListener("click", (event) => {
+    if (event.target === dom.fileInput) return;
+    openFilePicker();
+  });
   dom.dropzone.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      dom.fileInput.click();
+      openFilePicker();
     }
   });
 
   dom.fileInput.addEventListener("change", (e) => handleFiles(e.target.files));
+  dom.fileInput.addEventListener("cancel", () => setFileStatus(""));
 
   dom.dropzone.addEventListener("dragover", (e) => {
     e.preventDefault();
@@ -58,15 +65,25 @@ function init() {
   dom.fileList.addEventListener("click", handleItemActions);
 }
 
+function openFilePicker() {
+  setFileStatus("Esperando selección de archivos...", true);
+  dom.fileInput.click();
+}
+
 async function handleFiles(fileList) {
-  setStatus("");
   const pdfFiles = Array.from(fileList).filter(
     (file) => file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")
   );
 
-  if (pdfFiles.length === 0) return;
+  if (pdfFiles.length === 0) {
+    dom.fileInput.value = "";
+    setFileStatus("");
+    return;
+  }
 
-  setStatus("Analizando documentos...", false, true);
+  setStatus("");
+  setFileStatus("Cargando archivos...", true);
+  let lastError = "";
 
   for (const file of pdfFiles) {
     try {
@@ -80,17 +97,13 @@ async function handleFiles(fileList) {
       });
     } catch (err) {
       console.warn(`Archivo omitido (${file.name}):`, err);
-      setStatus(`No se pudo leer "${file.name}" (puede estar dañado o tener contraseña).`, true, true);
+      lastError = `No se pudo leer "${file.name}" (puede estar dañado o tener contraseña).`;
     }
   }
 
   dom.fileInput.value = "";
   sortNatural();
-  if (dom.status.classList.contains("error")) {
-    setStatus(dom.statusText.textContent, true);
-  } else {
-    setStatus("");
-  }
+  setFileStatus(lastError, false);
 }
 
 function sortNatural() {
@@ -248,6 +261,13 @@ function setStatus(message, isError = false, isLoading = false) {
   dom.statusText.textContent = message;
   dom.status.classList.toggle("error", isError);
   dom.statusSpinner.hidden = !isLoading;
+}
+
+function setFileStatus(message, isLoading = false) {
+  dom.fileStatusText.textContent = message;
+  dom.fileStatus.classList.toggle("error", !isLoading && Boolean(message));
+  dom.fileStatus.hidden = !message;
+  dom.fileStatusSpinner.hidden = !isLoading;
 }
 
 init();

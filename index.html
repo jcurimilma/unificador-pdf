@@ -39,6 +39,10 @@
         </div>
         <strong class="dropzone-title">Arrastra tus archivos PDF aquí o haz clic para explorar</strong>
         <span class="dropzone-hint">Ordenamiento inteligente automático (parte1, parte2, ..., parte10)</span>
+        <p class="status-msg file-loading-status" id="fileStatus" role="status" aria-live="polite" hidden>
+          <span class="status-spinner" id="fileStatusSpinner" aria-hidden="true" hidden></span>
+          <span id="fileStatusText"></span>
+        </p>
         <input type="file" id="fileInput" accept="application/pdf" multiple hidden />
       </section>
 
